@@ -84,7 +84,7 @@ Dinleyiciye `{ type, index, photo, ... }` gelir.
 **Klavye:** Tab ile duvara gir, ok tuşlarıyla kartlar arasında gez, Enter/Space ile büyüt (büyütülmüşken çevir), büyütülmüşken ←/→ ile önceki/sonraki fotoğrafa geç, Esc ile kapat.
 
 **Görünüm:** CSS değişkenleri `--pw-font`, `--pw-paper`, `--pw-ink`, `--pw-ink-soft`, `--pw-photo-bg`, `--pw-dim`, `--pw-focus`, `--pw-tape-color`.
-El yazısı fontu pakete dahil değil. Sistemde Caveat varsa onu, yoksa Segoe Print, Bradley Hand gibi yerel fontları kullanır. Kendi fontunu `--pw-font` ile verebilirsin.
+Bileşen font getirmez: sistemde Caveat varsa onu, yoksa Segoe Print, Bradley Hand gibi yerel fontları kullanır. Kendi fontunu `--pw-font` ile verebilirsin. Demo sayfası Caveat'i (SIL OFL 1.1) `demo/fonts/` içinde kendisi taşır.
 
 **Tarayıcılar:** Güncel Chrome, Edge, Firefox ve Safari (aşağı yukarı Chrome/Edge 88+, Firefox 89+, Safari 15+). Otomatik testler headless Chrome'da çalışıyor.
 
@@ -183,7 +183,7 @@ Handlers receive `{ type, index, photo, ... }`.
 **Keyboard:** Tab into the wall, arrow keys move between cards, Enter/Space zooms (and flips once zoomed), ←/→ while zoomed go to the previous/next photo, Esc closes.
 
 **Theming:** CSS custom properties `--pw-font`, `--pw-paper`, `--pw-ink`, `--pw-ink-soft`, `--pw-photo-bg`, `--pw-dim`, `--pw-focus`, `--pw-tape-color`.
-No handwriting font is bundled. It uses Caveat if it is installed, otherwise local fonts such as Segoe Print or Bradley Hand. Set `--pw-font` to use your own.
+The component ships no font: it uses Caveat if installed, otherwise local fonts such as Segoe Print or Bradley Hand. Set `--pw-font` to use your own. The demo page bundles Caveat (SIL OFL 1.1) in `demo/fonts/`.
 
 **Browsers:** current Chrome, Edge, Firefox and Safari (roughly Chrome/Edge 88+, Firefox 89+, Safari 15+). The automated tests run in headless Chrome.
 
