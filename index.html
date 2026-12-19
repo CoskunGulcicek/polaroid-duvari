@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1410">
+<title>polaroid duvarı — demo</title>
+<meta name="description" content="Fotoğraf listesini etkileşimli bir polaroid duvarına çeviren, bağımlılıksız bir JavaScript bileşeni. / A dependency-free JavaScript component that turns a list of photos into an interactive polaroid wall.">
+<meta property="og:title" content="polaroid duvarı">
+<meta property="og:description" content="Dependency-free JavaScript polaroid wall: fly-in, grid, shuffle, drag, zoom, flip.">
+<meta property="og:image" content="https://coskungulcicek.github.io/polaroid-duvari/docs/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='1' fill='%23efe6d2' transform='rotate(-6 16 16)'/%3E%3Crect x='8' y='6' width='16' height='15' fill='%23c98a5a' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/polaroid-wall.css">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+<main id="wall"></main>
+
+<div class="bar top">
+  <h1>polaroid duvarı <small id="sub">bağımlılıksız bir JavaScript bileşeni</small></h1>
+  <span class="sp"></span>
+  <div class="ctl" role="group" id="ctl">
+    <button type="button" id="arrange" aria-pressed="true">Sırala</button>
+    <button type="button" id="shuffle" aria-pressed="false">Karıştır</button>
+  </div>
+  <button type="button" id="lang" lang="en">EN</button>
+  <a class="src" id="src" href="https://github.com/CoskunGulcicek/polaroid-duvari">kaynak ↗</a>
+</div>
+<p class="hint" id="hint" aria-live="polite"></p>
+
+<noscript><p class="nojs">Bu demo JavaScript gerektirir. / This demo needs JavaScript.</p></noscript>
+
+<script type="module" src="demo/demo.js"></script>
+</body>
+</html>

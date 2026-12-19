@@ -1,0 +1,15 @@
+# test screenshots
+test/out/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+node_modules/

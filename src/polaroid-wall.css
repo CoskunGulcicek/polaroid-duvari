@@ -1,0 +1,179 @@
+/*!
+ * polaroid-wall.css — MIT License · (c) 2026 Coşkun Gülçiçek
+ *
+ * Theme with custom properties on the container or any ancestor:
+ *   --pw-font      caption / note font        (default: a handwriting stack)
+ *   --pw-paper     card paper background
+ *   --pw-ink       caption + note colour
+ *   --pw-ink-soft  small text on the back
+ *   --pw-photo-bg  placeholder while a photo loads
+ *   --pw-dim       backdrop behind a zoomed card
+ *   --pw-focus     keyboard focus ring
+ */
+
+.pw {
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  min-height: 320px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pw-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1400;
+  background: var(--pw-dim, rgba(5, 4, 3, 0.6));
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.pw.pw-zoomed .pw-dim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pw-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pw-w, 200px);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  perspective: 1200px;
+  outline: none;
+}
+.pw-card.pw-wait {
+  visibility: hidden;
+}
+.pw-card.is-dragging {
+  cursor: grabbing;
+}
+.pw-card.is-zoomed {
+  cursor: pointer;
+}
+
+.pw-in {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.pw-card.is-flipped .pw-in {
+  transform: rotateY(180deg);
+}
+
+.pw-front,
+.pw-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--pw-paper, linear-gradient(170deg, #f5f0e4, #e6dcc6));
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 18px 30px rgba(0, 0, 0, 0.35);
+}
+.pw-front {
+  position: relative;
+  padding: 7% 7% 0;
+}
+
+/* a strip of tape */
+.pw-front::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--pw-w, 200px) * -0.045);
+  left: 50%;
+  width: 42%;
+  height: calc(var(--pw-w, 200px) * 0.095);
+  transform: translateX(-50%) rotate(var(--pw-tape, 0deg));
+  background: var(--pw-tape-color, rgba(236, 226, 190, 0.7));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.pw-notape .pw-front::before {
+  display: none;
+}
+
+.pw-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--pw-ar, 1);
+  background: var(--pw-photo-bg, #5a4a3a) linear-gradient(160deg, rgba(255, 240, 210, 0.12), rgba(0, 0, 0, 0.18));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.pw-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+.pw-card.is-loaded .pw-photo img {
+  opacity: 1;
+}
+
+.pw-cap {
+  margin: 0;
+  padding: 0 5%;
+  height: calc(var(--pw-w) * var(--pw-cf, 0.24));
+  line-height: calc(var(--pw-w) * var(--pw-cf, 0.24));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-family: var(--pw-font, "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Comic Relief", cursive);
+  font-weight: 700;
+  font-size: calc(var(--pw-w) * min(0.12, var(--pw-cf, 0.24) * 0.62));
+  color: var(--pw-ink, #3b3127);
+}
+
+.pw-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  padding: 10%;
+  overflow: hidden;
+  text-align: center;
+  font-family: var(--pw-font, "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", "Comic Relief", cursive);
+  color: var(--pw-ink, #3b3127);
+}
+.pw-note {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(var(--pw-w) * 0.085);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pw-back small {
+  font-size: calc(var(--pw-w) * 0.055);
+  color: var(--pw-ink-soft, #7a6b58);
+  letter-spacing: 0.04em;
+}
+
+.pw-card:focus-visible .pw-front,
+.pw-card:focus-visible .pw-back {
+  outline: 5px solid var(--pw-focus, #f6b800);
+  outline-offset: 3px;
+}
+/* the zoomed card is scaled up, so keep its ring thin */
+.pw-card.is-zoomed:focus-visible .pw-front,
+.pw-card.is-zoomed:focus-visible .pw-back {
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+
+/* reduced motion: the JS snaps positions, CSS drops the long transitions */
+.pw-rm .pw-in,
+.pw-rm .pw-dim,
+.pw-rm .pw-photo img {
+  transition-duration: 0.01s;
+}
